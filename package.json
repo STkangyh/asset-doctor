@@ -1,0 +1,58 @@
+{
+  "name": "asset-doctor",
+  "version": "0.1.0",
+  "description": "Health checks for your public/ assets: find broken references (runtime 404s), orphaned files, and oversized assets — and generate a typed asset manifest. Zero dependencies.",
+  "type": "module",
+  "bin": {
+    "asset-doctor": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "assets",
+    "public",
+    "unused",
+    "orphan",
+    "missing",
+    "404",
+    "broken-links",
+    "nextjs",
+    "vite",
+    "cli",
+    "linter",
+    "manifest",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "STkangyh",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/STkangyh/asset-doctor.git"
+  },
+  "homepage": "https://github.com/STkangyh/asset-doctor#readme",
+  "bugs": "https://github.com/STkangyh/asset-doctor/issues",
+  "devDependencies": {
+    "@types/node": "^22",
+    "typescript": "^5",
+    "vitest": "^3"
+  }
+}

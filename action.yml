@@ -1,0 +1,39 @@
+name: "asset-doctor"
+description: "Fail CI when public/ assets have broken references, exceed the size budget, or (optionally) are orphaned."
+branding:
+  icon: "folder"
+  color: "blue"
+inputs:
+  root:
+    description: "Project root to scan."
+    required: false
+    default: "."
+  public:
+    description: "Public directory name."
+    required: false
+    default: "public"
+  max-size:
+    description: "Fail if any public file exceeds this size, in KB."
+    required: false
+  fail-orphans:
+    description: "Set to 'true' to fail on orphaned assets."
+    required: false
+    default: "false"
+  version:
+    description: "asset-doctor version to run."
+    required: false
+    default: "latest"
+runs:
+  using: "composite"
+  steps:
+    - name: Run asset-doctor check
+      shell: bash
+      run: |
+        args=(check --root "${{ inputs.root }}" --public "${{ inputs.public }}")
+        if [ -n "${{ inputs.max-size }}" ]; then
+          args+=(--max-size "${{ inputs.max-size }}")
+        fi
+        if [ "${{ inputs.fail-orphans }}" = "true" ]; then
+          args+=(--fail-orphans)
+        fi
+        npx --yes "asset-doctor@${{ inputs.version }}" "${args[@]}"
